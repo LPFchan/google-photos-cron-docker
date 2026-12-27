@@ -142,6 +142,10 @@ if [[ "$1" == "backup" ]]; then
     exit $?
 fi
 
+# Nothing is running yet, so a record left here belongs to a run that a
+# container restart cut off. The next scheduled run covers its work.
+rm -f "${BACKUP_ACTIVE_STATUS_DIR:-/tmp/backup-active.d}"/*.env
+
 start_webui
 
 # Interval-style crons (e.g. "*/10 * * * *") imply "once every N units", so
