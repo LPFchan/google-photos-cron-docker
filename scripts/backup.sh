@@ -598,6 +598,10 @@ exec >"${BACKUP_LOG_TARGET:-/proc/1/fd/1}" 2>&1
 
 color blue "Running backup at $(date +"%Y-%m-%d %H:%M:%S %Z")"
 
+# Each run leaves its own log and progress file. Keep two weeks of them.
+find /tmp -maxdepth 1 -type f -mtime +14 \
+    \( -name 'gotohp-upload-*.log' -o -name 'gotohp-progress-*.json*' \) -delete
+
 init_env
 
 # Preserve the aggregate status file for the existing web UI. It is explicitly

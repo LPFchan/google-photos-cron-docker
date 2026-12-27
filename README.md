@@ -153,9 +153,13 @@ the network, credentials, or human-formatted dates.
 A graceful exit writes terminal per-run and aggregate state atomically, then
 removes its active record. An escalated `KILL` cannot run shell traps, so its
 RUNNING record intentionally remains as stale failure evidence and keeps the
-container unhealthy after the grace period. There is no automatic cleanup;
-after investigating, recover by recreating the container (or explicitly
-removing the known stale record).
+container unhealthy after the grace period. Restarting or recreating the
+container clears it, as no run survives a restart. Runs cut off by a restart
+are cleared the same way.
+
+Each run writes `/tmp/gotohp-upload-<pid>.log` and
+`/tmp/gotohp-progress-<pid>.json`. The next run deletes those older than two
+weeks.
 
 #### Schedule overlap modes
 
